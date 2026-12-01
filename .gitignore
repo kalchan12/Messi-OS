@@ -1,0 +1,31 @@
+# Build artifacts & ISO outputs
+out/*
+!out/.gitkeep
+work/
+*.iso
+*.iso.sha256
+*.iso.sig
+
+# Local pacman repository binaries & databases (built on Arch-Builder)
+localrepo/*
+!localrepo/.gitkeep
+
+# Raw large media assets (wallpapers, audio, PSD/XCF sources)
+assets-raw/*
+!assets-raw/.gitkeep
+
+# VirtualBox disk images & configs (never store VMs in Git)
+*.vdi
+*.vmdk
+*.vhd
+*.vbox
+*.vbox-prev
+*.vbox-tmp
+
+# Logs, temporary files, and editor backups
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
