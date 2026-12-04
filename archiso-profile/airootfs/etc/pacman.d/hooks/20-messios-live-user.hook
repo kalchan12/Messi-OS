@@ -1,0 +1,12 @@
+# remove from airootfs!
+
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = shadow
+
+[Action]
+Description = Creating MessiOS live user, locale, and sudo defaults...
+When = PostTransaction
+Exec = /usr/bin/env bash -c 'id -u live >/dev/null 2>&1 || useradd -m -u 1000 -G wheel,adm,audio,video,storage,optical,power -s /bin/bash live; echo "live:messi" | chpasswd; echo "root:messi" | chpasswd; sed -i "s/^# %wheel ALL=(ALL:ALL) ALL/%wheel ALL=(ALL:ALL) ALL/" /etc/sudoers; locale-gen || true'

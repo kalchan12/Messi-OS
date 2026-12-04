@@ -1,0 +1,9 @@
+// Allow the live user to launch Calamares cleanly via pkexec during Live ISO sessions.
+// Removed automatically from installed targets by messi-postinstall.
+polkit.addRule(function(action, subject) {
+    if (subject.user === "live" &&
+        (action.id === "com.github.calamares.calamares.pkexec.run" ||
+         action.id === "org.freedesktop.policykit.exec")) {
+        return polkit.Result.YES;
+    }
+});

@@ -1,0 +1,69 @@
+# Base system & kernel
+base
+linux
+linux-firmware
+mkinitcpio
+mkinitcpio-archiso
+archlinux-keyring
+syslinux
+grub
+efibootmgr
+os-prober
+dosfstools
+mtools
+btrfs-progs
+e2fsprogs
+sudo
+nano
+vim
+git
+curl
+wget
+bash-completion
+reflector
+
+# Networking & audio
+networkmanager
+pipewire
+pipewire-alsa
+pipewire-pulse
+wireplumber
+sof-firmware
+
+# VirtualBox & graphics
+virtualbox-guest-utils
+mesa
+
+# KDE Plasma 6 desktop & display manager
+xorg-server
+sddm
+plasma-desktop
+plasma-workspace
+plasma-nm
+plasma-pa
+plasma-x11-session
+kwin
+kscreen
+kde-gtk-config
+breeze
+breeze-gtk
+konsole
+dolphin
+kate
+ark
+gwenview
+xdg-user-dirs
+polkit-kde-agent
+qt6-multimedia-ffmpeg
+firefox
+ttf-dejavu
+ttf-liberation
+noto-fonts
+
+# Boot splash & CLI tools
+plymouth
+fastfetch
+
+# Installer (built in Phase 2 into localrepo; auto-stripped in BUILD_MODE=baseline)
+calamares
+ckbcomp
