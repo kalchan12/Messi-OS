@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sync archiso-profile, localrepo, and build-iso.sh from the host repo
+# Sync archiso-profile, localrepo, and builder scripts from the host repo
 # to the Arch-Builder VM over SSH (never build inside a vboxsf shared folder).
 
 set -euo pipefail
@@ -33,9 +33,13 @@ rsync -avz --delete --exclude='.gitkeep' -e "${SSH_CMD}" \
   "${REPO_ROOT}/localrepo/" \
   "${SSH_TARGET}:${BUILDER_DIR}/localrepo/"
 
-echo "Syncing scripts/build-iso.sh -> ${SSH_TARGET}:${BUILDER_DIR}/build-iso.sh ..."
-rsync -avz -e "${SSH_CMD}" \
-  "${REPO_ROOT}/scripts/build-iso.sh" \
-  "${SSH_TARGET}:${BUILDER_DIR}/build-iso.sh"
+for script in build-iso.sh build-calamares.sh bootstrap-builder.sh; do
+  if [[ -f "${REPO_ROOT}/scripts/${script}" ]]; then
+    echo "Syncing scripts/${script} -> ${SSH_TARGET}:${BUILDER_DIR}/${script} ..."
+    rsync -avz -e "${SSH_CMD}" \
+      "${REPO_ROOT}/scripts/${script}" \
+      "${SSH_TARGET}:${BUILDER_DIR}/${script}"
+  fi
+done
 
 echo "Sync complete."
