@@ -1,0 +1,35 @@
+Window.SetBackgroundTopColor(0.05, 0.09, 0.14);
+Window.SetBackgroundBottomColor(0.11, 0.22, 0.36);
+
+badge_img = Image("badge.png");
+badge_sprite = Sprite(badge_img);
+badge_sprite.SetX(Window.GetWidth() / 2 - badge_img.GetWidth() / 2);
+badge_sprite.SetY(Window.GetHeight() / 2 - badge_img.GetHeight() / 2 - 40);
+
+bar_bg_img = Image("bar_bg.png");
+bar_fg_img = Image("bar_fg.png");
+bar_x = Window.GetWidth() / 2 - bar_bg_img.GetWidth() / 2;
+bar_y = Window.GetHeight() / 2 + badge_img.GetHeight() / 2 + 10;
+
+bar_bg_sprite = Sprite(bar_bg_img);
+bar_bg_sprite.SetPosition(bar_x, bar_y, 10);
+
+bar_fg_sprite = Sprite();
+bar_fg_sprite.SetPosition(bar_x, bar_y, 20);
+
+fun boot_progress_cb(duration, progress) {
+    if (progress < 0) progress = 0;
+    if (progress > 1) progress = 1;
+    scaled_w = Math.Int(bar_fg_img.GetWidth() * progress);
+    if (scaled_w < 1) scaled_w = 1;
+    bar_fg_sprite.SetImage(bar_fg_img.Scale(scaled_w, bar_fg_img.GetHeight()));
+}
+Plymouth.SetBootProgressFunction(boot_progress_cb);
+
+message_sprite = Sprite();
+fun message_cb(text) {
+    img = Image.Text(text, 0.96, 0.71, 0.05);
+    message_sprite.SetImage(img);
+    message_sprite.SetPosition(Window.GetWidth() / 2 - img.GetWidth() / 2, bar_y + 32, 30);
+}
+Plymouth.SetMessageFunction(message_cb);

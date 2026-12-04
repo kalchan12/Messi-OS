@@ -1,0 +1,15 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "MessiOS Contributors"
+      }
+    ],
+    "Description": "Flamingo Pink, Pitch Black, and White theme",
+    "Id": "org.messios.miami",
+    "License": "GPL-3.0-or-later",
+    "Name": "MessiOS Inter Miami",
+    "Website": "https://github.com/messios-linux"
+  }
+}

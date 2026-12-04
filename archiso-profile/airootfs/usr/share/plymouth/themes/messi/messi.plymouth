@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=MessiOS Splash
+Description=Albiceleste and Gold boot splash for MessiOS Linux
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/messi
+ScriptFile=/usr/share/plymouth/themes/messi/messi.script

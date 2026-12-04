@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# One-shot per-user KDE Plasma 6 theming initialization for MessiOS.
+
+set -euo pipefail
+
+MARKER="${HOME}/.config/.messios-initialized"
+if [[ -f "${MARKER}" ]]; then
+  exit 0
+fi
+
+mkdir -p "${HOME}/.config"
+
+if command -v messi >/dev/null 2>&1; then
+  messi theme albiceleste || true
+fi
+
+if command -v kwriteconfig6 >/dev/null 2>&1; then
+  kwriteconfig6 --file kdeglobals --group General --key Name "MessiAlbiceleste" || true
+  kwriteconfig6 --file ksplashrc --group KSplash --key Theme "org.messios.albiceleste" || true
+fi
+
+touch "${MARKER}"

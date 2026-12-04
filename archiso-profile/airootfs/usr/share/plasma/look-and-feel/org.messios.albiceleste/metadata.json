@@ -1,0 +1,15 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "MessiOS Contributors"
+      }
+    ],
+    "Description": "Sky Blue, White, and World Cup Gold theme",
+    "Id": "org.messios.albiceleste",
+    "License": "GPL-3.0-or-later",
+    "Name": "MessiOS Albiceleste",
+    "Website": "https://github.com/messios-linux"
+  }
+}

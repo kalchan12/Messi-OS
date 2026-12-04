@@ -1,0 +1,118 @@
+#!/usr/bin/env bash
+# MessiOS CLI Easter egg & live desktop theme switcher.
+
+set -euo pipefail
+
+THEME_STATE_FILE="${HOME}/.config/.messios-theme"
+
+usage() {
+  cat <<'EOF'
+MessiOS 10 CLI
+
+Usage:
+  messi                     Show a random Messi quote
+  messi quote               Show a random Messi quote
+  messi stats               Display career trophy & milestone highlights
+  messi goal                Trigger an ASCII goal celebration
+  messi theme [NAME]        Show or switch KDE theme preset:
+                              albiceleste | miami | goat
+EOF
+}
+
+cmd_quote() {
+  local quotes=(
+    "You have to fight to reach your dream. You have to sacrifice and work hard for it."
+    "I start early, and I stay late, day after day, year after year."
+    "Every kernel panic is just a penalty shoot-out waiting to be won."
+    "Qué mirás, bobo? Run sudo pacman -Syu!"
+    "8 Ballon d'Ors, 1 World Cup, 0 tolerance for broken initramfs."
+  )
+  printf '\n  " %s "\n    — MessiOS 10\n\n' "${quotes[$((RANDOM % ${#quotes[@]}))]}"
+}
+
+cmd_stats() {
+  cat <<'EOF'
+
+  === MessiOS 10 — Trophy Room ===
+  * Ballon d'Ors      : 8
+  * World Cup         : 1 (2022, Golden Ball)
+  * Copa America      : 2 (2021, 2024)
+  * Champions League  : 4
+  * Golden Shoes      : 6
+  * Base Distro       : Arch Linux + KDE Plasma 6
+
+EOF
+}
+
+cmd_goal() {
+  cat <<'EOF'
+
+       \o/   GOOOOOOOAAAAALLLL!!   \o/
+        |     ___  ___   ___        |
+       / \   / __|/ _ \ / _ \      / \
+             \__ \ (_) | (_) |
+             |___/\___/ \___/   MESSI #10!
+
+EOF
+}
+
+apply_kde_theme() {
+  local preset="$1"
+  local laf="" scheme="" wallpaper=""
+
+  case "${preset}" in
+    albiceleste)
+      laf="org.messios.albiceleste"
+      scheme="MessiAlbiceleste"
+      wallpaper="/usr/share/wallpapers/messi/albiceleste.png"
+      ;;
+    miami)
+      laf="org.messios.miami"
+      scheme="MessiMiami"
+      wallpaper="/usr/share/wallpapers/messi/miami.png"
+      ;;
+    goat)
+      laf="org.messios.goat"
+      scheme="MessiGoat"
+      wallpaper="/usr/share/wallpapers/messi/goat.png"
+      ;;
+    *)
+      echo "Unknown theme '${preset}'. Choose: albiceleste, miami, goat." >&2
+      exit 1
+      ;;
+  esac
+
+  if command -v plasma-apply-lookandfeel >/dev/null 2>&1; then
+    plasma-apply-lookandfeel -a "${laf}" || true
+  fi
+  if command -v plasma-apply-colorscheme >/dev/null 2>&1; then
+    plasma-apply-colorscheme "${scheme}" || true
+  fi
+  if [[ -f "${wallpaper}" ]] && command -v plasma-apply-wallpaperimage >/dev/null 2>&1; then
+    plasma-apply-wallpaperimage "${wallpaper}" || true
+  fi
+
+  mkdir -p "$(dirname "${THEME_STATE_FILE}")"
+  printf '%s\n' "${preset}" > "${THEME_STATE_FILE}"
+  echo "Applied MessiOS preset: ${preset} (${laf})"
+}
+
+cmd_theme() {
+  if [[ $# -eq 0 ]]; then
+    local current="albiceleste"
+    [[ -f "${THEME_STATE_FILE}" ]] && current="$(cat "${THEME_STATE_FILE}")"
+    echo "Current preset: ${current}"
+    echo "Available presets: albiceleste, miami, goat"
+    return 0
+  fi
+  apply_kde_theme "$1"
+}
+
+case "${1:-quote}" in
+  quote) cmd_quote ;;
+  stats) cmd_stats ;;
+  goal)  cmd_goal ;;
+  theme) shift; cmd_theme "$@" ;;
+  -h|--help|help) usage ;;
+  *) usage; exit 1 ;;
+esac

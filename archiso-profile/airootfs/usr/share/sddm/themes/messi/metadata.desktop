@@ -1,0 +1,8 @@
+[SddmGreeterTheme]
+Name=MessiOS
+Description=MessiOS 10 Login Screen (Qt 6)
+Author=MessiOS Contributors
+Type=sddm-theme
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6

@@ -1,0 +1,15 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "MessiOS Contributors"
+      }
+    ],
+    "Description": "Matte Black and Championship Gold theme",
+    "Id": "org.messios.goat",
+    "License": "GPL-3.0-or-later",
+    "Name": "MessiOS GOAT Gold",
+    "Website": "https://github.com/messios-linux"
+  }
+}

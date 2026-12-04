@@ -1,0 +1,13 @@
+[kdeglobals][General]
+ColorScheme=MessiMiami
+
+[kdeglobals][KDE]
+widgetStyle=Breeze
+
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.breeze
+
+[Wallpaper]
+defaultWallpaperTheme=MessiOS
+defaultFileSuffix=.png
+Image=/usr/share/wallpapers/messi/miami.png

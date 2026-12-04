@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=MessiOS First-Boot Theme Setup
+Exec=/usr/local/bin/messi-firstboot
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2
+NoDisplay=true

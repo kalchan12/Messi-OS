@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install MessiOS
+Comment=Install MessiOS Linux to your disk
+Exec=pkexec calamares
+Icon=messios-installer
+Terminal=false
+Categories=System;
+StartupNotify=true

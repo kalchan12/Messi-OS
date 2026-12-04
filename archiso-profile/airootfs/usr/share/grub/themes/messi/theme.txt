@@ -1,0 +1,33 @@
+# MessiOS GRUB Theme (Albiceleste + Championship Gold)
+
+title-text: "MessiOS 10 Boot Menu"
+title-color: "#F6B40E"
+desktop-image: "background.png"
+desktop-color: "#0D1520"
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+
++ boot_menu {
+    left = 20%
+    top = 30%
+    width = 60%
+    height = 45%
+    item_color = "#E8F1FA"
+    selected_item_color = "#121212"
+    selected_item_pixmap_style = "select_*.png"
+    item_height = 36
+    item_padding = 12
+    item_spacing = 8
+    icon_width = 0
+}
+
++ label {
+    left = 20%
+    top = 82%
+    width = 60%
+    align = "center"
+    text = "@KEYMAP_LONG@"
+    color = "#75AADB"
+}

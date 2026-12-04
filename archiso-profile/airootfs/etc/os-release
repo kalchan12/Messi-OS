@@ -1,0 +1,8 @@
+NAME="MessiOS Linux"
+PRETTY_NAME="MessiOS 10"
+ID=messios
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;117;170;219"
+HOME_URL="https://github.com/messios-linux"
+LOGO=messios-logo
