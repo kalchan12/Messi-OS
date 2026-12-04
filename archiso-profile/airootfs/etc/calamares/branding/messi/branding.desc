@@ -1,0 +1,26 @@
+---
+componentName: messi
+
+strings:
+  productName:         "MessiOS 10"
+  shortProductName:    "MessiOS"
+  version:             "10 (Rolling)"
+  shortVersion:        "10"
+  versionedName:       "MessiOS 10"
+  shortVersionedName:  "MessiOS 10"
+  bootloaderEntryName: "MessiOS"
+  productUrl:          "https://github.com/messios-linux"
+  supportUrl:          "https://github.com/messios-linux"
+
+images:
+  productLogo:         "logo.png"
+  productIcon:         "logo.png"
+  productWelcome:      "welcome.png"
+
+slideshow: "show.qml"
+
+style:
+  SidebarBackground:    "#0D1520"
+  SidebarText:          "#E8F1FA"
+  SidebarTextCurrent:   "#121212"
+  SidebarBackgroundCurrent: "#F6B40E"

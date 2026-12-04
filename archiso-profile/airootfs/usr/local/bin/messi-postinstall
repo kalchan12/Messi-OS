@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Target-chroot cleanup executed by Calamares shellprocess@cleanup.
+
+set -euo pipefail
+
+# Remove live user and home directory
+if id -u live >/dev/null 2>&1; then
+  userdel -r live || true
+fi
+rm -rf /home/live
+
+# Remove live autologin, sudoers NOPASSWD, and Polkit bypass
+rm -f /etc/sddm.conf.d/autologin.conf
+rm -f /etc/sudoers.d/10-live
+rm -f /etc/polkit-1/rules.d/49-live-calamares.rules
+
+# Remove installer shortcut from skeleton and created user desktops
+rm -f /etc/skel/Desktop/install-messios.desktop
+rm -f /home/*/Desktop/install-messios.desktop
+
+# Disable live-only keyring init service if present
+rm -f /etc/systemd/system/multi-user.target.wants/pacman-init.service
+rm -f /etc/systemd/system/pacman-init.service
+
+# Ensure target GRUB config includes MessiOS theme
+if [[ -d /boot/grub ]] && command -v grub-mkconfig >/dev/null 2>&1; then
+  grub-mkconfig -o /boot/grub/grub.cfg || true
+fi
